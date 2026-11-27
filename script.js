@@ -435,7 +435,7 @@ document.addEventListener('keydown', function(e) {
 
 function chkPin() {
     const phone = document.getElementById('lpPhone').value.trim();
-    const pinOk = [0, 1, 2, 3].every(i => document.getElementById('lp' + i).value);
+    const pinOk = [0, 1, 2, 3, 4].every(i => document.getElementById('lp' + i).value);
     const ok = phone.length === 9 && pinOk;
     const btn = document.getElementById('bLgn');
     btn.className = ok ? 'btn-login rdy' : 'btn-login';
@@ -480,7 +480,7 @@ async function doLogin() {
     ['lpMsg', 'lpMsgOk', 'lpMsgWarn'].forEach(id => document.getElementById(id).classList.remove('show'));
 
     const phone = document.getElementById('lpPhone').value;
-    const pin = [0, 1, 2, 3].map(i => document.getElementById('lp' + i).value).join('');
+    const pin = [0, 1, 2, 3, 4].map(i => document.getElementById('lp' + i).value).join('');
 
     if (phone.length !== 9 || pin.length < 4) {
         S.isSubmitting = false;
